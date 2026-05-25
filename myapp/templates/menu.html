@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Urbancafe Menu</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+
+    /* BODY */
+
+    body{
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    .navbar-brand{
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    /* MAIN CONTAINER */
+
+    .main-container{
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    /* HEADER */
+
+    .menu-title{
+      font-weight: bold;
+      color: #333;
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .top-btn{
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ROW GAP */
+
+    .product-row{
+      row-gap: 12px;
+      column-gap: 12px;
+    }
+
+    /* CARD */
+
+    .food-card{
+      width: 260px;
+      border: none;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: 0.3s;
+      background: white;
+    }
+
+    .food-card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.10);
+    }
+
+    /* IMAGE */
+
+    .food-img{
+      height: 130px;
+      object-fit: cover;
+    }
+
+    /* BODY */
+
+    .card-body{
+      padding: 10px;
+    }
+
+    .card-title{
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .price{
+      color: #198754;
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    /* BUTTONS */
+
+    .btn-group-custom{
+      display: flex;
+      gap: 5px;
+    }
+
+    .btn-custom{
+      flex: 1;
+      border-radius: 6px;
+      font-size: 11px;
+      padding: 5px 6px;
+      font-weight: 500;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+  <div class="container-fluid">
+
+    <!-- LOGO -->
+
+    <a class="navbar-brand" href="#">
+    Urbancafe
+    </a>
+
+    <!-- TOGGLE -->
+
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <!-- MENU -->
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+
+          <a class="nav-link active"
+             href="{% url 'home' %}">
+
+            Home
+
+          </a>
+
+        </li>
+
+        <li class="nav-item">
+
+          <a class="nav-link"
+             href="{% url 'menu' %}">
+
+            Menu
+
+          </a>
+
+        </li>
+
+        <li class="nav-item">
+
+          <a class="nav-link"
+             href="{% url 'cart' %}">
+
+            <i class="bi bi-cart"></i>
+
+            Cart
+
+          </a>
+
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</nav>
+
+
+<!-- MAIN SECTION -->
+
+<div class="container-fluid main-container">
+
+  <!-- TOP -->
+
+  <div class="d-flex justify-content-between align-items-center mb-2 px-3 flex-wrap">
+
+    <h1 class="menu-title">
+      🍔 Our Delicious Menu
+    </h1>
+
+    <a href="{% url 'add_product' %}"
+       class="btn btn-success top-btn">
+
+      <i class="bi bi-plus-circle"></i>
+
+      Add Product
+
+    </a>
+
+  </div>
+
+
+  <!-- PRODUCTS -->
+
+  <div class="d-flex flex-wrap justify-content-center product-row">
+
+    {% for item in items %}
+
+    <!-- CARD -->
+
+    <div class="card food-card shadow-sm">
+
+      <!-- IMAGE -->
+
+      {% if item.image %}
+
+      <img src="{{ item.image.url }}"
+           class="card-img-top food-img"
+           alt="{{ item.name }}">
+
+      {% else %}
+
+      <img src="https://via.placeholder.com/260x130"
+           class="card-img-top food-img"
+           alt="Image">
+
+      {% endif %}
+
+
+      <!-- BODY -->
+
+      <div class="card-body">
+
+        <h5 class="card-title fw-bold">
+
+          {{ item.name }}
+
+        </h5>
+
+        <p class="price">
+
+          ₹{{ item.price }}
+
+        </p>
+
+        <!-- BUTTONS -->
+
+        <div class="btn-group-custom">
+
+          <!-- CART -->
+
+          <a href="{% url 'add_to_cart' item.id %}"
+             class="btn btn-primary btn-custom">
+
+            <i class="bi bi-cart-plus"></i>
+
+            Cart
+
+          </a>
+
+          <!-- EDIT -->
+
+          <a href="{% url 'update_product' item.id %}"
+             class="btn btn-warning btn-custom">
+
+            <i class="bi bi-pencil-square"></i>
+
+            Edit
+
+          </a>
+
+          <!-- DELETE -->
+
+          <a href="{% url 'delete_product' item.id %}"
+             class="btn btn-danger btn-custom">
+
+            <i class="bi bi-trash"></i>
+
+            Delete
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
